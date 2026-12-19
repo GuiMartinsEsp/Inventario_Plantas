@@ -14,7 +14,7 @@ depois da primeira visita.
    Depois clique em **Commit changes**.
 3. Vá em **Settings → Pages**. Em *Build and deployment*, escolha **Deploy from a branch**,
    branch **main** e pasta **/ (root)**, e salve.
-4. Em um ou dois minutos o app fica em https://guimartinsesp.github.io/Inventario_plantas/.
+4. Em um ou dois minutos o app fica em https://guimartinsesp.github.io/Inventario_Plantas/.
 
 ## Instalar no iPhone
 
