@@ -25,6 +25,7 @@ export const criarGrupos = ({ refs }) => [
   { id: "meses", tema: "Uso e colheita", titulo: "Mês de colheita", valores: p => p.mesesL || [], ordem: MESES },
   { id: "renda", tema: "Uso e colheita", titulo: "Potencial de renda", valores: p => p.rendaL, ordem: RENDAS },
   { id: "plantio", tema: "Uso e colheita", titulo: "Forma de plantio", valores: p => p.plantioL },
+  { id: "zarc", tema: "Uso e colheita", titulo: "Zoneamento de plantio (ZARC, MG)", valores: p => [p.zarcL.length ? "Com ZARC" : "Sem ZARC"] },
   { id: "origem", tema: "Origem e conservação", titulo: "Origem", valores: p => (p.origemGrupo ? [p.origemGrupo] : []) },
   { id: "origemDet", tema: "Origem e conservação", titulo: "Região de origem", valores: p => p.origemL },
   { id: "biomas", tema: "Origem e conservação", titulo: "Biomas", valores: p => p.biomasL },

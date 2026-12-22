@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { criarCatalogo } from "../src/dominio/catalogo.js";
 import { criarGrupos, filtrar, ordenar } from "../src/dominio/filtros.js";
 import { mapaDeOcupacao, semLugar } from "../src/dominio/consorcio.js";
+import { arquivoDaCultura, janelas, linhasDoMunicipio } from "../src/dominio/zarc.js";
 import { partes, binomio } from "../src/dominio/nomes.js";
 import { html, linkSeguro } from "../src/componentes/marcacao.js";
 
@@ -48,6 +49,24 @@ test("o mapa do consórcio tem 5 estratos e 7 etapas e separa quem não tem luga
   const mapa = mapaDeOcupacao(catalogo.plantas);
   assert.deepEqual([mapa.length, mapa[0].length], [5, 7]);
   semLugar(catalogo.plantas).forEach(p => assert.ok(!p.estratoL.length || !p.sucSafL.length));
+});
+
+test("janelas do ZARC juntam a virada do ano e solos iguais", () => {
+  const viraAno = `22${".".repeat(31)}333`;
+  assert.deepEqual(janelas(viraAno), ["1 dez a 20 jan"]);
+  assert.deepEqual(janelas("4".repeat(36)), ["ano todo"]);
+  assert.deepEqual(janelas(".".repeat(36)), []);
+  const [sequeiro] = linhasDoMunicipio({ p: [viraAno], m: { 0: { S2: 0, S1: 0 } } }, 0);
+  assert.deepEqual(sequeiro.linhas[0].solos, ["Arenoso", "Textura média"]);
+});
+
+test("toda cultura citada tem arquivo do ZARC válido", () => {
+  const culturas = new Set(catalogo.plantas.flatMap(p => p.zarcL));
+  assert.ok(culturas.size > 30);
+  culturas.forEach(c => {
+    const { p, m } = ler(`zarc/${arquivoDaCultura(c)}`);
+    assert.ok(p.every(x => /^[.234]{36}$/.test(x)) && Object.values(m).every(l => Object.values(l).every(i => p[i])), c);
+  });
 });
 
 test("dados da planilha nunca viram HTML nem link perigoso", () => {

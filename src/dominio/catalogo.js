@@ -2,6 +2,7 @@
 import { vazio, normalizar, partes } from "./nomes.js";
 import { lerPlantas } from "./planta.js";
 import { criarChave, juntarChave } from "./chave.js";
+import { juntarZarc } from "./zarc.js";
 import { juntarSnif, juntarTabela, juntarCalendario, juntarOrnamentais, juntarNotas, juntarDof, juntarBiblioteca } from "./fontes.js";
 
 const lerReferencias = linhas => Object.fromEntries(
@@ -42,6 +43,7 @@ export const criarCatalogo = (dados, dof = []) => {
   juntarCalendario(catalogo, dados.cal);
   juntarOrnamentais(catalogo, dados.orn);
   juntarNotas(catalogo, dados.notas);
+  juntarZarc(catalogo);
   juntarDof(catalogo, dof);
   juntarBiblioteca(catalogo, dados.bib);
   juntarChave(catalogo);
