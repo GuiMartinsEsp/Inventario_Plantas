@@ -29,7 +29,7 @@ O app não precisa ser compilado. O GitHub Pages serve os arquivos como estão.
 
 | Pasta | O que tem |
 | --- | --- |
-| `dados/` | `catalogo.json` (planilha, SNIF, tabela, calendário, chave, livros) e `dof.json` (lista do IBAMA, carregada depois da tela abrir) |
+| `dados/` | `catalogo.json` (planilha, SNIF, tabela, calendário, chave, livros) `dof.json` (lista do IBAMA, carregada depois da tela abrir) e `zarc/` (janelas de plantio de MG, um arquivo por cultura) |
 | `src/dominio/` | Regras: leitura da planilha, cruzamento das fontes, filtros, consórcio e chave. Não mexe na tela |
 | `src/infra/` | Dados, armazenamento no aparelho, leitura de .xlsx, exportação e uso sem internet |
 | `src/componentes/` | Desenhos das plantas, cenas, ícones e peças pequenas |

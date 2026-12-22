@@ -5,7 +5,9 @@ import { icone, enderecoDaFicha, botaoConsorcio, calendario } from "../component
 import { ETAPAS, AMEACAS, LETRA_DO_ESTRATO, INVASORA } from "../dominio/vocabulario.js";
 import { vazio } from "../dominio/nomes.js";
 import { ID_LORENZI, caminhosDaPlanta, textoDoPasso, rotuloDoPasso } from "../dominio/chave.js";
+import { REF_ZARC } from "../dominio/zarc.js";
 import { estado, estaNaSelecao } from "../estado.js";
+import { areaDoZarc, montarZarc } from "./zarc.js";
 
 const TRECHOS_VISIVEIS = 12;
 
@@ -141,6 +143,7 @@ export const desenharFicha = p => {
     ${secao("Funções no sistema", funcoes(p), dados(linha("Sistema", p.sistemaL), linha("Sucessão ecológica", p.sucEcoL), linha("Biomassa", p.funcaoL)))}
     ${secao("Usos", paragrafo(p.usosL.join(", ")), paragrafo(p.usosDet))}
     ${secao("Plantio e manejo", dados(linha("Plantio", p.plantio), linha("Semente", p.semente), linha("Espaçamento em monocultivo", espacamento(p)), linha("Poda", p.poda), linha("Manejo", p.manejo)))}
+    ${p.zarcL.length ? secao(html`Quando plantar em Minas Gerais ${comReferencias(`[${REF_ZARC}]`)}`, areaDoZarc) : ""}
     ${doCalendario(p)}${secao("Observações", paragrafo(p.obs))}
     ${(p.notas || []).map(n => secao(html`${n.titulo.replace(/^[^\p{L}]+/u, "")} ${comReferencias(`[${n.ref}]`)}`, dados(...n.itens.map(([r, t]) => linha(r, t)))))}
     ${secao("Origem e ambiente", dados(linha("Origem", p.origem), linha("Condições de origem", p.condOrigem), linha("Biomas", p.snif && p.soSnif ? "" : p.biomasL)))}
@@ -148,4 +151,5 @@ export const desenharFicha = p => {
     ${daTabela(p)}${daMadeira(p)}${doDof(p)}${secao("Outros dados", dados(...p.extras.map(([r, v]) => linha(r, v))))}
     ${secao("Propriedades que utilizam", dados(linha("Propriedades", p.propL)))}
     <div class="consultas">${daChave(p)}${daBiblioteca(p)}${dasFontes(p)}</div></div></article>`;
+  montarZarc(p);
 };

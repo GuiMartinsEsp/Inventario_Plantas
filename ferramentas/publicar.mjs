@@ -16,8 +16,9 @@ arquivos.forEach(a => hash.update(a).update(readFileSync(new URL(a, raiz))));
 const versao = hash.digest("hex").slice(0, 10);
 
 const sw = new URL("sw.js", raiz);
+const guardados = arquivos.filter(a => !a.startsWith("dados/zarc/")); // o ZARC é guardado conforme o uso
 const novo = readFileSync(sw, "utf8")
   .replace(/const VERSAO = .*;/, `const VERSAO = "${versao}";`)
-  .replace(/const ARQUIVOS = \[[^\]]*\];/, `const ARQUIVOS = ${JSON.stringify(["./", ...arquivos], null, 2)};`);
+  .replace(/const ARQUIVOS = \[[^\]]*\];/, `const ARQUIVOS = ${JSON.stringify(["./", ...guardados], null, 2)};`);
 writeFileSync(sw, novo);
-console.log(`sw.js: versão ${versao}, ${arquivos.length} arquivos`);
+console.log(`sw.js: versão ${versao}, ${guardados.length} arquivos guardados`);

@@ -1,5 +1,5 @@
 // Funcionamento sem internet. VERSAO e ARQUIVOS são escritos por ferramentas/publicar.mjs.
-const VERSAO = "32c5b4cca0";
+const VERSAO = "8810327ac6";
 const ARQUIVOS = [
   "./",
   "dados/catalogo.json",
@@ -34,6 +34,7 @@ const ARQUIVOS = [
   "src/dominio/nomes.js",
   "src/dominio/planta.js",
   "src/dominio/vocabulario.js",
+  "src/dominio/zarc.js",
   "src/estado.js",
   "src/infra/armazenamento.js",
   "src/infra/dados.js",
@@ -45,7 +46,8 @@ const ARQUIVOS = [
   "src/telas/ficha.js",
   "src/telas/filtros.js",
   "src/telas/identificar.js",
-  "src/telas/plantas.js"
+  "src/telas/plantas.js",
+  "src/telas/zarc.js"
 ];
 const CACHE = `plantas-${VERSAO}`;
 
@@ -61,9 +63,20 @@ self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(nomes => Promise.all(antigas(nomes).map(n => caches.delete(n)))).then(() => self.clients.claim()));
 });
 
+// O ZARC tem um arquivo por cultura: só fica no aparelho o que já foi aberto.
+const guardarAoUsar = async pedido => {
+  const cache = await caches.open(CACHE);
+  const pronto = await cache.match(pedido);
+  if (pronto) return pronto;
+  const resposta = await fetch(pedido);
+  if (resposta.ok) await cache.put(pedido, resposta.clone());
+  return resposta;
+};
+
 self.addEventListener("fetch", e => {
   const { request } = e;
   if (request.method !== "GET" || new URL(request.url).origin !== location.origin) return;
+  if (new URL(request.url).pathname.includes("/dados/zarc/")) return e.respondWith(guardarAoUsar(request));
   const guardado = request.mode === "navigate" ? "index.html" : request;
   e.respondWith(caches.open(CACHE).then(c => c.match(guardado)).then(r => r || fetch(request)));
 });

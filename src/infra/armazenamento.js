@@ -3,6 +3,7 @@ import { avisar } from "../componentes/aviso.js";
 
 const PLANILHA = "plantas.dados.v1";
 const SELECAO = "plantas.fav.v1";
+const MUNICIPIO = "plantas.zarcMun";
 
 const ler = (chave, padrao) => {
   try {
@@ -25,5 +26,7 @@ const gravar = (chave, valor) => {
 export const lerPlanilhaSalva = () => ler(PLANILHA, null);
 export const salvarPlanilha = dados => gravar(PLANILHA, dados);
 export const esquecerPlanilha = () => localStorage.removeItem(PLANILHA);
+export const lerMunicipio = () => ler(MUNICIPIO, "");
+export const salvarMunicipio = geocodigo => gravar(MUNICIPIO, geocodigo);
 export const lerSelecao = () => new Set(ler(SELECAO, []));
 export const salvarSelecao = selecao => gravar(SELECAO, [...selecao]);
