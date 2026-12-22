@@ -1,13 +1,13 @@
 {
-  "name": "Lista de Plantas Agroflorestais",
+  "name": "Plantas agroflorestais",
   "short_name": "Plantas",
-  "description": "Lista interativa de plantas agroflorestais, com chave de identificação de famílias.",
+  "description": "Plantas agroflorestais por estrato e sucessão, com montagem de consórcio e chave de famílias.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3ead6",
-  "theme_color": "#2f4a2a",
+  "theme_color": "#1f3d2a",
   "icons": [
     {
       "src": "icones/icone-192.png",

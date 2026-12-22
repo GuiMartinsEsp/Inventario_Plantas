@@ -1,0 +1,92 @@
+.topo{background:var(--mata);color:var(--sobre-mata);padding:calc(14px + env(safe-area-inset-top,0px)) var(--margem) 0}
+.topo h1{font-size:26px}
+.busca{position:relative;margin-top:12px;color:#2b2118}
+.busca .icone{position:absolute;left:14px;top:13px;pointer-events:none}
+.busca input{width:100%;height:48px;padding:0 14px 0 46px;border:0;border-radius:8px;background:#fbf6ea;color:#2b2118}
+.busca input::placeholder{color:#6a543d;opacity:1}
+
+/* o filtro de estrato é o perfil da mata: cada botão tem a altura do que filtra */
+#estratos{display:grid;grid-template-columns:repeat(5,1fr);margin:10px calc(var(--margem)*-1) 0;padding:0 6px;border-bottom:0;background:linear-gradient(to top,var(--solo) 46px,transparent 46px)}
+#estratos button{display:flex;flex-direction:column;align-items:center;padding:0 0 5px;border:0;background:none;color:var(--sobre-mata);line-height:1.1}
+#estratos svg{width:100%;height:96px;margin-bottom:5px;overflow:visible}
+#estratos span{font-size:15px;font-weight:700}
+#estratos small{font-size:14px;opacity:.85}
+#estratos.com-escolha button:not(.marcado) svg{opacity:.35}
+#estratos .marcado{box-shadow:inset 0 -5px var(--ipe)}
+#estratos .marcado span{color:var(--ipe)}
+.topo,.capa,.palco{--copa:#5b9450;--copa-sombra:#3d7343;--copa-luz:#93bb68;--tronco:#a3744a}
+
+.ferramentas{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:8px var(--margem);background:var(--papel);border-bottom:1px solid var(--linha)}
+#contagem{flex:1;font-weight:700;line-height:1.15}
+#ordem{width:112px;height:44px;border:1.5px solid var(--linha);border-radius:8px;background:var(--folha);padding:0 6px;text-overflow:ellipsis}
+#modo{display:none}
+#ativos{display:flex;flex-wrap:wrap;gap:8px;padding:10px var(--margem)}
+#ativos:empty{display:none}
+#mais{margin:16px var(--margem) 24px}
+#mais[hidden]{display:none}
+
+.lista li{position:relative;display:flex;align-items:center;border-bottom:1px solid var(--linha);padding-right:var(--margem)}
+.lista a{flex:1;display:flex;align-items:center;gap:12px;padding:8px 8px 8px var(--margem);color:inherit;text-decoration:none}
+.lista li:has(a:hover){background:var(--folha)}
+.miniatura{width:72px;height:68px;flex:none;border-radius:8px;background:var(--verde-claro)}
+.miniatura .marca{fill:var(--tinta);opacity:.14}
+.miniatura .marca.sim{fill:var(--verde);opacity:1}
+.dados{display:flex;flex-direction:column;line-height:1.2}
+.dados strong{font-size:20px;line-height:1.15}
+.dados em{color:var(--tinta-2);font-size:17px}
+.situacao{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:3px;font-size:16px}
+.tempo{display:inline-flex;gap:2px}
+.tempo i{width:7px;height:7px;border-radius:2px;background:var(--linha)}
+.tempo .sim{background:var(--solo)}
+@media(prefers-color-scheme:dark){.tempo .sim{background:#c68d55}}
+.alerta{color:var(--alerta);font-weight:700;font-size:16px}
+.somar{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1.5px solid var(--linha);border-radius:50%;background:none;color:var(--verde)}
+.somar.dentro{background:var(--ipe);border-color:var(--ipe);color:var(--sobre-ipe)}
+.vazia{padding:40px var(--margem);text-align:center}
+.vazia .botao{margin-top:14px}
+
+.rolagem{overflow:auto;background:var(--folha)}
+table{border-collapse:collapse;font-size:16px;line-height:1.25}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linha);min-width:110px}
+thead th{background:var(--mata);color:var(--sobre-mata);white-space:nowrap}
+tbody th{min-width:190px}
+td.cient{font-style:italic}
+td.usos,td.origem,td.biomas{min-width:180px}
+
+/* gaveta de filtros */
+#filtros{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--papel);color:var(--tinta)}
+#filtros::backdrop{background:rgb(15 25 18/.6)}
+.gaveta{display:flex;flex-direction:column;height:100%}
+.gaveta header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) var(--margem) 10px}
+.gaveta h2{flex:1;font-size:26px}
+.gaveta footer{padding:10px var(--margem) calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--linha)}
+.gaveta footer .botao{width:100%;min-height:50px}
+#filtros-corpo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 var(--margem) 24px}
+#filtros-corpo section{margin-top:18px}
+#filtros-corpo h3{padding-bottom:6px;border-bottom:3px solid var(--mata-2)}
+#filtros-corpo details{border-bottom:1px solid var(--linha)}
+summary{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;margin:0 6px 4px auto;border:solid var(--tinta-2);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 14px}
+
+@media(min-width:600px){
+  #modo{display:inline-flex}
+  #modo[aria-pressed=true]{background:var(--ipe);border-color:var(--ipe);color:var(--sobre-ipe)}
+  #ordem{width:210px}
+  #filtros{width:440px;margin-left:auto}
+}
+@media(min-width:1000px){
+  [data-tela=plantas] main,[data-tela=planta] main{display:grid;grid-template-columns:minmax(400px,38%) 1fr;height:100vh}
+  [data-tela=planta] #plantas,[data-tela=plantas] #ficha{display:block}
+  #plantas,#ficha{overflow-y:auto;overscroll-behavior:contain}
+  #plantas{border-right:1px solid var(--linha)}
+  .lista .aberta{background:var(--folha);box-shadow:inset 5px 0 var(--ipe)}
+  #ordem{width:150px}
+  [data-tela=plantas].em-tabela main{display:block;height:auto}
+  [data-tela=plantas].em-tabela #plantas{height:100vh;border:0}
+  [data-tela=plantas].em-tabela #ficha{display:none}
+  .em-tabela[data-tela=plantas] #estratos{max-width:640px;margin-inline:0;background:none}
+  .em-tabela[data-tela=plantas] .topo{background:linear-gradient(to top,var(--solo) 46px,var(--mata) 46px)}
+}

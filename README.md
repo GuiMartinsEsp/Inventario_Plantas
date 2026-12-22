@@ -1,38 +1,48 @@
 # Inventário de plantas
 
-App da lista interativa de plantas agroflorestais: filtros por estrato, sucessão e funções,
-matriz SAF, chave de identificação de famílias, biblioteca de referências e lista DOF.
+App de plantas agroflorestais: lista por estrato e sucessão, montagem de consórcio, chave de
+identificação de famílias, biblioteca de referências e lista DOF.
 
-Funciona no navegador, pode ser instalado na tela inicial do celular e abre sem internet
-depois da primeira visita.
+Abre em https://guimartinsesp.github.io/Inventario_Plantas/ e funciona sem internet depois da primeira visita.
 
-## Publicar no GitHub Pages
+## Instalar no celular
 
-1. No GitHub, crie um repositório novo .
-2. Clique em **Add file → Upload files** e arraste **todo o conteúdo desta pasta**
-   (`index.html`, `manifest.webmanifest`, `sw.js`, `.nojekyll`, `README.md` e a pasta `icones`).
-   Depois clique em **Commit changes**.
-3. Vá em **Settings → Pages**. Em *Build and deployment*, escolha **Deploy from a branch**,
-   branch **main** e pasta **/ (root)**, e salve.
-4. Em um ou dois minutos o app fica em https://guimartinsesp.github.io/Inventario_Plantas/.
+- **iPhone:** abra o endereço no Safari, toque em **Compartilhar** e em **Adicionar à Tela de Início**.
+- **Android:** abra no Chrome e toque em **Instalar app**.
 
-## Instalar no iPhone
+## Atualizar as plantas
 
-Abra o endereço no **Safari**, toque em **Compartilhar** e depois em **Adicionar à Tela de Início**.
-No Android, abra no Chrome e toque em **Instalar app**.
+- **Só no seu aparelho:** em **Consultar → Planilha**, escolha o seu .xlsx.
+- **Para todos:** gere os dados de novo a partir da planilha e publique:
 
-## Atualizar a lista
+  ```
+  python3 -I ferramentas/gerar_dados.py planilha.xlsx pasta_das_fontes
+  node ferramentas/publicar.mjs
+  ```
 
-Substitua o `index.html` pelo novo arquivo (Upload files, mesmo nome) e faça o commit.
-O app baixa a versão nova na próxima vez que abrir com internet.
+  Depois faça o commit. Rode o `publicar.mjs` após **qualquer** mudança: ele troca a versão no `sw.js`,
+  e sem isso os celulares continuam com a versão guardada.
 
-Você também pode atualizar pela própria página, no botão **⟳ Atualizar planilha**,
-escolhendo o seu .xlsx. Isso fica salvo só naquele aparelho.
+## Como o código está organizado
+
+O app não precisa ser compilado. O GitHub Pages serve os arquivos como estão.
+
+| Pasta | O que tem |
+| --- | --- |
+| `dados/` | `catalogo.json` (planilha, SNIF, tabela, calendário, chave, livros) e `dof.json` (lista do IBAMA, carregada depois da tela abrir) |
+| `src/dominio/` | Regras: leitura da planilha, cruzamento das fontes, filtros, consórcio e chave. Não mexe na tela |
+| `src/infra/` | Dados, armazenamento no aparelho, leitura de .xlsx, exportação e uso sem internet |
+| `src/componentes/` | Desenhos das plantas, cenas, ícones e peças pequenas |
+| `src/telas/` | Uma tela por arquivo: plantas, ficha, filtros, consórcio, identificar e consultar |
+| `estilos/` | Cores e letras em `base.css`, depois um arquivo por tela |
+| `ferramentas/` | Gerar dados, publicar e juntar tudo num arquivo só |
+
+Testes: `npm test`. Para ver no computador: `python3 -m http.server` nesta pasta.
+Para gerar um .html único: `npm install` e `node ferramentas/arquivo-unico.mjs plantas.html`.
 
 ## Observações
 
-- Os PDFs da biblioteca **não** estão no repositório: são livros com direitos autorais e,
-  num repositório público, ficariam disponíveis para qualquer pessoa. As fichas continuam
-  mostrando livro e página. Se quiser os links funcionando no seu computador, coloque a
-  pasta `biblioteca` ao lado do `index.html` só na sua cópia local (ela está no `.gitignore`).
-- A seleção de plantas fica guardada no navegador de cada aparelho.
+- Os PDFs da biblioteca **não** estão no repositório, porque são livros com direitos autorais. As fichas mostram
+  livro e página. Para os links abrirem no seu computador, ponha a pasta `biblioteca` ao lado do `index.html`.
+- O consórcio fica guardado no navegador de cada aparelho. Em **Consultar → Planilha** dá para levar uma cópia para outro.
+- Letra: Alegreya Sans, da Huerta Tipográfica (licença OFL em `fontes/`).

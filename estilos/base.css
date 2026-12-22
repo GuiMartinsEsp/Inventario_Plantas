@@ -1,0 +1,80 @@
+/* Cores, letras e peças comuns. Verde de mata, bege de papel, marrom de solo, amarelo de ipê para o que está marcado. */
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../fontes/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-style:italic;font-display:swap;src:url(../fontes/alegreya-sans-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../fontes/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:800;font-display:swap;src:url(../fontes/alegreya-sans-latin-800-normal.woff2) format("woff2")}
+:root{
+  color-scheme:light;
+  --papel:#f3ead6;--folha:#fbf6ea;--linha:#dccdaa;--tinta:#2b2118;--tinta-2:#6a543d;
+  --mata:#1f3d2a;--mata-2:#2c5438;--sobre-mata:#f6eeda;--sobre-mata-2:#c3d1ae;
+  --verde:#33663a;--verde-claro:#dbe3bd;--ipe:#f0b429;--sobre-ipe:#2b2118;--solo:#6b4526;--alerta:#9a3412;
+  --copa:#4c8145;--copa-sombra:#33623a;--copa-luz:#7fa95a;--tronco:#7a5230;--fruto:#d98a2b;
+  --menu:64px;--margem:max(16px,env(safe-area-inset-left,0px));
+}
+@media(prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --papel:#17150f;--folha:#221f17;--linha:#40392a;--tinta:#f1e8d3;--tinta-2:#c2b18f;
+  --mata:#12281b;--mata-2:#234a30;--verde:#a5c878;--verde-claro:#2e4229;--solo:#54361e;--alerta:#f0a07c;
+}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:18px/1.45 "Alegreya Sans","Gill Sans",Optima,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:lining-nums}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{line-height:1.1;font-weight:800;text-wrap:balance}
+h2{font-size:32px}h3{font-size:20px}
+h2:focus{outline:0}
+a{color:var(--verde);text-underline-offset:3px}
+em{font-style:italic}
+small{font-size:15px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ipe);outline-offset:2px}
+.icone{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.moldes{position:absolute}
+.dica{color:var(--tinta-2);font-size:16px}
+.falta{background:var(--verde-claro);padding:12px 16px;border-radius:8px}
+
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 16px;border:1.5px solid var(--linha);border-radius:8px;background:var(--folha);font-weight:700;text-align:left}
+.botao:hover{border-color:var(--verde)}
+.botao:disabled{opacity:.5;cursor:default}
+.botao.principal{background:var(--ipe);border-color:var(--ipe);color:var(--sobre-ipe)}
+.botao.principal.dentro{background:transparent;border-color:currentColor;color:inherit}
+.botao.so-icone{width:44px;padding:0;flex:none}
+.botao b:not(:empty),#menu b:not(:empty),summary>b{background:var(--ipe);color:var(--sobre-ipe);border-radius:10px;min-width:20px;padding:0 6px;font-size:14px;line-height:20px;text-align:center}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.opcao{min-height:40px;padding:4px 14px;border:1.5px solid var(--linha);border-radius:20px;background:var(--folha);text-align:left;line-height:1.2}
+.opcao small{color:var(--tinta-2)}
+.opcao.sem{opacity:.5}
+.opcao.marcada{background:var(--ipe);border-color:var(--ipe);color:var(--sobre-ipe);font-weight:700}
+.opcao.marcada small{color:inherit}
+.opcao .icone{width:16px;height:16px;margin-left:8px;vertical-align:-3px}
+.ver-todas{border:0;background:none;min-height:40px;padding:0 4px;color:var(--verde);text-decoration:underline;text-underline-offset:3px}
+
+/* desenhos */
+.copa{fill:var(--copa)}.sombra{fill:var(--copa-sombra)}.luz{fill:var(--copa-luz)}.tronco,.raiz{fill:var(--tronco)}.fruto,.petala{fill:var(--fruto)}.miolo{fill:var(--tronco)}
+.traco,.braco,.espiga{fill:none;stroke:var(--copa-sombra);stroke-linecap:round}.braco{stroke:var(--copa);stroke-linejoin:round}.espiga{stroke:var(--fruto)}.nervura{fill:none;stroke:var(--copa-sombra);opacity:.55}
+
+/* navegação: embaixo no celular, ao lado no computador */
+#menu{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);background:var(--mata);color:var(--sobre-mata-2);padding-bottom:env(safe-area-inset-bottom,0px)}
+#menu a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--menu);color:inherit;text-decoration:none;font-size:15px;line-height:1.1}
+#menu a[aria-current]{color:var(--sobre-mata);font-weight:700}
+#menu a[aria-current]::before{content:"";position:absolute;top:0;width:44px;height:4px;border-radius:0 0 4px 4px;background:var(--ipe)}
+#menu b{position:absolute;top:7px;left:calc(50% + 8px)}
+main{padding-bottom:calc(var(--menu) + env(safe-area-inset-bottom,0px))}
+main>div{display:none}
+[data-tela=plantas] #plantas,[data-tela=planta] #ficha,[data-tela=consorcio] #consorcio,[data-tela=identificar] #identificar,[data-tela=consultar] #consultar{display:block}
+
+#aviso{position:fixed;z-index:30;left:50%;bottom:calc(var(--menu) + 16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:8px;background:var(--tinta);color:var(--papel);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+#aviso.visivel{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#aviso button{margin-left:14px;border:0;background:none;color:inherit;font-weight:800;text-decoration:underline;min-height:32px}
+
+@media(min-width:1000px){
+  :root{--menu:0px;--lado:96px}
+  #menu{inset:0 auto 0 0;width:var(--lado);grid-template-columns:1fr;align-content:start;padding-top:20px;gap:6px}
+  #menu a{height:76px}
+  #menu a[aria-current]::before{left:0;top:16px;width:4px;height:44px;border-radius:0 4px 4px 0}
+  main{margin-left:var(--lado)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{#menu,.topo,.ferramentas,.somar,#aviso{display:none!important}main{margin:0}}
