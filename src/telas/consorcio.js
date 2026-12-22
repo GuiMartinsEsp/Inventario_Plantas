@@ -14,9 +14,9 @@ const escolhaDaEtapa = (plantas, atual) => {
 
 const nomeDaPlanta = todas => p => html`<li><a class="${todas && estaNaSelecao(p) ? "dentro" : ""}" href="${enderecoDaFicha(p)}">${p.titulo}</a></li>`;
 
-const camada = (etapa, todas) => ({ estrato, plantas }) => html`<section class="camada${plantas.length ? "" : " livre"}"><h3>${estrato}<small>${OCUPACAO[estrato]}</small></h3>
+const camada = (etapa, todas) => ({ estrato, plantas }) => html`<section class="camada${plantas.length ? "" : " livre"}"><h2>${estrato}<small>${OCUPACAO[estrato]}</small></h2>
   ${plantas.length ? html`<ul>${plantas.map(nomeDaPlanta(todas))}</ul>` : html`<p>${todas ? "Nenhuma planta na lista" : "Falta planta"}</p>`}
-  ${todas ? "" : html`<button type="button" class="botao" data-acao="opcoes" data-estrato="${estrato}" data-etapa="${etapa}">Ver opções${icone("avancar")}</button>`}</section>`;
+  ${todas ? "" : html`<button type="button" class="botao" data-acao="opcoes" data-estrato="${estrato}" data-etapa="${etapa}" aria-label="Ver opções para o estrato ${estrato.toLowerCase()}">Ver opções${icone("avancar")}</button>`}</section>`;
 
 const sobras = plantas => (plantas.length ? html`<p class="dica">${plural(plantas.length, "planta fica", "plantas ficam")} de fora do perfil por falta de estrato ou sucessão na planilha${plantas.length <= 12 ? html`: ${plantas.map((p, i) => html`${i ? ", " : ""}<a href="${enderecoDaFicha(p)}">${p.titulo}</a>`)}` : ""}.</p>` : "");
 
@@ -28,7 +28,7 @@ export const desenharConsorcio = () => {
   const etapa = ETAPAS[atual];
   const camadas = ESTRATOS.map(estrato => ({ estrato, plantas: ocupantes(plantas, estrato, etapa) }));
   document.querySelector("#consorcio").innerHTML = html`<div class="palco">
-    <header><h2>${etapa.nome}, ${etapa.tempo}</h2><div class="alternar" role="group" aria-label="Plantas mostradas">
+    <header><h1>${etapa.nome}, ${etapa.tempo}</h1><div class="alternar" role="group" aria-label="Plantas mostradas">
       <button type="button" data-acao="minhas" aria-pressed="${String(!todas)}" ${minhas.length ? "" : "disabled"}>Meu consórcio (${minhas.length})</button>
       <button type="button" data-acao="todas" aria-pressed="${String(todas)}">Todas as plantas</button></div></header>
     ${cenaDoConsorcio(camadas)}${escolhaDaEtapa(plantas, atual)}</div>

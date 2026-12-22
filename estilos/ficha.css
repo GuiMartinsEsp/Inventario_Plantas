@@ -11,12 +11,12 @@
 .nome-faixa.sim{fill:var(--ipe);font-weight:800}
 .chao{fill:var(--solo)}
 .nomes{position:relative;padding:16px var(--margem) 22px;background:var(--mata)}
-.nomes h2{font-size:38px}
+.nomes h1{font-size:38px}
 .cientifico{font-style:italic;font-size:21px}
 .resumo{margin-top:4px;color:var(--sobre-mata-2)}
 .nomes .botao{margin-top:16px}
 .corpo-ficha{max-width:760px;padding:22px var(--margem) 40px;display:grid;gap:28px}
-.corpo-ficha section>h3{margin-bottom:8px}
+.corpo-ficha section>h2{margin-bottom:8px}
 .corpo-ficha section>p{max-width:62ch}
 .corpo-ficha section>.dica{margin-top:8px}
 
@@ -71,5 +71,5 @@
   .barra-ficha{position:absolute;right:8px;top:4px;z-index:1}
   .cena{height:min(38vh,360px)}
   .nomes,.corpo-ficha{padding-inline:36px}
-  .nomes h2{font-size:46px}
+  .nomes h1{font-size:46px}
 }

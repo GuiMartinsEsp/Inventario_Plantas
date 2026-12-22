@@ -59,7 +59,7 @@ const mostrarTela = () => {
   const secao = nome === "planta" ? "plantas" : nome;
   document.querySelectorAll("#menu a").forEach(a => (a.dataset.tela === secao ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   scrollTo(0, nome === "plantas" && mudou ? rolagens.plantas || 0 : 0);
-  if (nome === "planta" && !telaLarga.matches) $("#ficha h2").focus({ preventScroll: true });
+  if (nome === "planta" && !telaLarga.matches) $("#ficha h1").focus({ preventScroll: true });
   telaAtual = nome;
 };
 

@@ -22,8 +22,8 @@ body{margin:0;background:var(--papel);color:var(--tinta);font:18px/1.45 "Alegrey
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
 h1,h2,h3{line-height:1.1;font-weight:800;text-wrap:balance}
-h2{font-size:32px}h3{font-size:20px}
-h2:focus{outline:0}
+h1{font-size:32px}h2,h3{font-size:20px}
+h1:focus{outline:0}
 a{color:var(--verde);text-underline-offset:3px}
 em{font-style:italic}
 small{font-size:15px}
@@ -43,13 +43,13 @@ button{cursor:pointer;touch-action:manipulation}
 .botao.so-icone{width:44px;padding:0;flex:none}
 .botao b:not(:empty),#menu b:not(:empty),summary>b{background:var(--ipe);color:var(--sobre-ipe);border-radius:10px;min-width:20px;padding:0 6px;font-size:14px;line-height:20px;text-align:center}
 .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.opcao{min-height:40px;padding:4px 14px;border:1.5px solid var(--linha);border-radius:20px;background:var(--folha);text-align:left;line-height:1.2}
+.opcao{min-height:44px;padding:4px 14px;border:1.5px solid var(--linha);border-radius:20px;background:var(--folha);text-align:left;line-height:1.2}
 .opcao small{color:var(--tinta-2)}
 .opcao.sem{opacity:.5}
 .opcao.marcada{background:var(--ipe);border-color:var(--ipe);color:var(--sobre-ipe);font-weight:700}
 .opcao.marcada small{color:inherit}
 .opcao .icone{width:16px;height:16px;margin-left:8px;vertical-align:-3px}
-.ver-todas{border:0;background:none;min-height:40px;padding:0 4px;color:var(--verde);text-decoration:underline;text-underline-offset:3px}
+.ver-todas{border:0;background:none;min-height:44px;padding:0 4px;color:var(--verde);text-decoration:underline;text-underline-offset:3px}
 
 /* desenhos */
 .copa{fill:var(--copa)}.sombra{fill:var(--copa-sombra)}.luz{fill:var(--copa-luz)}.tronco,.raiz{fill:var(--tronco)}.fruto,.petala{fill:var(--fruto)}.miolo{fill:var(--tronco)}

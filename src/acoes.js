@@ -22,7 +22,7 @@ const verPlantasCom = filtros => {
 const focarChave = () => {
   desenharIdentificar();
   scrollTo(0, 0);
-  document.querySelector("#identificar h2").focus({ preventScroll: true });
+  document.querySelector("#identificar h1").focus({ preventScroll: true });
 };
 
 const marcarBotoes = p => document.querySelectorAll(`[data-acao=selecionar][data-planta="${CSS.escape(p.endereco)}"]`).forEach(b => {

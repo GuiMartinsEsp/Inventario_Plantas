@@ -4,7 +4,7 @@
 .alternar button{min-height:44px;border:0;background:none;padding:4px 8px;line-height:1.1}
 .alternar [aria-pressed=true]{background:var(--sobre-mata);color:#1f3d2a;font-weight:700}
 .alternar :disabled{opacity:.6;cursor:default}
-.cena-consorcio{display:block;width:100%;height:250px;margin-top:8px}
+.cena-consorcio{display:block;width:100%;height:210px;margin-top:8px}
 .longe-3{opacity:.6}.longe-2{opacity:.74}.longe-1{opacity:.88}
 .mapa{display:grid;grid-template-columns:repeat(7,1fr);padding:6px max(6px,env(safe-area-inset-left,0px)) 12px;background:var(--solo)}
 .mapa button{display:grid;gap:3px;padding:6px 3px;border:0;border-radius:8px;background:none;color:var(--sobre-mata)}
@@ -18,10 +18,10 @@
 .camadas{padding:6px var(--margem) 32px;max-width:900px}
 .camadas>.falta,.camadas>.dica{margin-top:16px}
 .camada{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linha)}
-.camada h3 small{display:block;margin-top:2px;font-weight:400;color:var(--tinta-2);font-size:16px}
+.camada h2 small{display:block;margin-top:2px;font-weight:400;color:var(--tinta-2);font-size:16px}
 .camada ul,.camada p{grid-column:1/-1;grid-row:2}
 .camada ul{display:flex;flex-wrap:wrap;gap:0 16px}
-.camada li a{display:inline-block;padding:5px 0;color:inherit;text-decoration-color:var(--linha)}
+.camada li a{display:inline-block;padding:9px 0;color:inherit;text-decoration-color:var(--linha)}
 .camada li .dentro{font-weight:800;text-decoration-color:var(--ipe);text-decoration-thickness:3px}
 .camada.livre p{color:var(--tinta-2)}
 .camada .botao{grid-column:2;grid-row:1;padding-right:8px}

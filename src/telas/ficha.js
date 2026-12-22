@@ -23,7 +23,7 @@ const linha = (rotulo, valor) => {
 };
 const dados = (...linhas) => (linhas.some(Boolean) ? html`<dl class="dados-ficha">${linhas}</dl>` : "");
 const paragrafo = texto => (vazio(texto) ? "" : html`<p>${comReferencias(texto)}</p>`);
-const secao = (titulo, ...conteudo) => (conteudo.some(Boolean) ? html`<section><h3>${titulo}</h3>${conteudo}</section>` : "");
+const secao = (titulo, ...conteudo) => (conteudo.some(Boolean) ? html`<section><h2>${titulo}</h2>${conteudo}</section>` : "");
 const recolhida = (titulo, resumo, conteudo) => html`<details class="consulta"><summary><span>${titulo}</span><small>${resumo}</small></summary><div>${conteudo}</div></details>`;
 
 const metros = v => (typeof v === "number" ? `${v.toLocaleString("pt-BR")} m` : String(v));
@@ -33,7 +33,7 @@ const espacamento = p => {
   return `${lado(p.espLinha)} na linha, ${lado(p.espEntre)} na entrelinha`;
 };
 
-const etapas = p => (p.sucSafL.length ? html`<section class="etapas"><h3>Tempo no sistema</h3>
+const etapas = p => (p.sucSafL.length ? html`<section class="etapas"><h2>Tempo no sistema</h2>
   <ol>${ETAPAS.map(e => html`<li class="${p.sucSafL.includes(e.valor) ? "sim" : ""}"><i></i><span>${e.curto}</span></li>`)}</ol>
   <p>${ETAPAS.filter(e => p.sucSafL.includes(e.valor)).map(e => `${e.nome} (${e.tempo})`).join(", ")}</p></section>` : "");
 
@@ -130,7 +130,7 @@ const vizinhas = p => {
 };
 
 const cabecalho = p => html`<header class="capa"><div class="barra-ficha"><a class="volta" href="#/plantas" data-acao="voltar">${icone("voltar")}Plantas</a>${vizinhas(p)}</div>
-  ${cenaDaPlanta(p)}<div class="nomes"><h2 tabindex="-1">${p.titulo}</h2>${vazio(p.cient) ? "" : html`<p class="cientifico">${p.cient}</p>`}
+  ${cenaDaPlanta(p)}<div class="nomes"><h1 tabindex="-1">${p.titulo}</h1>${vazio(p.cient) ? "" : html`<p class="cientifico">${p.cient}</p>`}
   <p class="resumo">${[p.famChave || p.familia, p.tipoL.join(" e "), p.origemL.join(", ")].filter(Boolean).join(", ")}</p>
   ${p.outrosNomes.length ? html`<p class="resumo">Também chamada de ${p.outrosNomes.join(", ")}</p>` : ""}${botaoConsorcio(p, estaNaSelecao(p), true)}</div></header>`;
 
@@ -139,7 +139,7 @@ export const desenharFicha = p => {
   document.querySelector("#ficha").innerHTML = html`<article>${cabecalho(p)}<div class="corpo-ficha">
     ${invasora}${semDadosAgroflorestais(p)}${etapas(p)}${principais(p)}
     ${secao("Funções no sistema", funcoes(p), dados(linha("Sistema", p.sistemaL), linha("Sucessão ecológica", p.sucEcoL), linha("Biomassa", p.funcaoL)))}
-    ${secao("Usos", dados(linha("Usos", p.usosL)), paragrafo(p.usosDet))}
+    ${secao("Usos", paragrafo(p.usosL.join(", ")), paragrafo(p.usosDet))}
     ${secao("Plantio e manejo", dados(linha("Plantio", p.plantio), linha("Semente", p.semente), linha("Espaçamento em monocultivo", espacamento(p)), linha("Poda", p.poda), linha("Manejo", p.manejo)))}
     ${doCalendario(p)}${secao("Observações", paragrafo(p.obs))}
     ${(p.notas || []).map(n => secao(html`${n.titulo.replace(/^[^\p{L}]+/u, "")} ${comReferencias(`[${n.ref}]`)}`, dados(...n.itens.map(([r, t]) => linha(r, t)))))}
