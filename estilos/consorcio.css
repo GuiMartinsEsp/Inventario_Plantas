@@ -1,0 +1,37 @@
+.palco{background:var(--mata);color:var(--sobre-mata);padding-top:env(safe-area-inset-top,0px)}
+.palco header{display:grid;gap:12px;padding:16px var(--margem) 0}
+.alternar{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--sobre-mata-2);border-radius:8px;overflow:hidden}
+.alternar button{min-height:44px;border:0;background:none;padding:4px 8px;line-height:1.1}
+.alternar [aria-pressed=true]{background:var(--sobre-mata);color:#1f3d2a;font-weight:700}
+.alternar :disabled{opacity:.6;cursor:default}
+.cena-consorcio{display:block;width:100%;height:210px;margin-top:8px}
+.longe-3{opacity:.6}.longe-2{opacity:.74}.longe-1{opacity:.88}
+.mapa{display:grid;grid-template-columns:repeat(7,1fr);padding:6px max(6px,env(safe-area-inset-left,0px)) 12px;background:var(--solo)}
+.mapa button{display:grid;gap:3px;padding:6px 3px;border:0;border-radius:8px;background:none;color:var(--sobre-mata)}
+.mapa i{display:block;height:20px;border-radius:4px;background:rgb(255 255 255/.1);font-style:normal;font-size:14px;line-height:20px}
+.mapa .sim{background:#46733f}
+.mapa span{padding-top:2px;font-size:16px;font-weight:700}
+.mapa [aria-pressed=true]{background:var(--ipe);color:var(--sobre-ipe)}
+.mapa [aria-pressed=true] i{background:rgb(43 33 24/.14)}
+.mapa [aria-pressed=true] .sim{background:#1f3d2a;color:#f6eeda}
+
+.camadas{padding:6px var(--margem) 32px;max-width:900px}
+.camadas>.falta,.camadas>.dica{margin-top:16px}
+.camada{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linha)}
+.camada h2 small{display:block;margin-top:2px;font-weight:400;color:var(--tinta-2);font-size:16px}
+.camada ul,.camada p{grid-column:1/-1;grid-row:2}
+.camada ul{display:flex;flex-wrap:wrap;gap:0 16px}
+.camada li a{display:inline-block;padding:9px 0;color:inherit;text-decoration-color:var(--linha)}
+.camada li .dentro{font-weight:800;text-decoration-color:var(--ipe);text-decoration-thickness:3px}
+.camada.livre p{color:var(--tinta-2)}
+.camada .botao{grid-column:2;grid-row:1;padding-right:8px}
+
+@media(min-width:1000px){
+  [data-tela=consorcio] #consorcio{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(380px,1fr);height:100vh}
+  .palco{display:flex;flex-direction:column;height:100vh}
+  .palco header{padding:28px 32px 0}
+  .alternar{max-width:440px}
+  .cena-consorcio{flex:1;height:auto;min-height:0}
+  .mapa{padding:10px 20px 16px}
+  .camadas{overflow-y:auto;padding:16px 32px 40px}
+}

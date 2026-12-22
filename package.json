@@ -1,0 +1,10 @@
+{
+  "name": "inventario-plantas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test testes/*.test.js",
+    "arquivo-unico": "node ferramentas/arquivo-unico.mjs"
+  },
+  "devDependencies": { "esbuild": "0.28.0" }
+}
