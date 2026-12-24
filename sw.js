@@ -1,5 +1,5 @@
 // Funcionamento sem internet. VERSAO e ARQUIVOS são escritos por ferramentas/publicar.mjs.
-const VERSAO = "fce3e51de6";
+const VERSAO = "c2754e261e";
 const ARQUIVOS = [
   "./",
   "dados/catalogo.json",

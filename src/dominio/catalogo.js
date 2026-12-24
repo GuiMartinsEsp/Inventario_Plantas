@@ -3,7 +3,7 @@ import { vazio, normalizar, partes } from "./nomes.js";
 import { lerPlantas } from "./planta.js";
 import { criarChave, juntarChave } from "./chave.js";
 import { juntarZarc } from "./zarc.js";
-import { juntarSnif, juntarTabela, juntarCalendario, juntarOrnamentais, juntarNotas, juntarDof, juntarBiblioteca } from "./fontes.js";
+import { juntarSnif, juntarTabela, juntarCalendario, juntarOrnamentais, juntarCerrado, juntarNotas, juntarDof, juntarBiblioteca } from "./fontes.js";
 
 const lerReferencias = linhas => Object.fromEntries(
   linhas.slice(1).filter(l => !vazio(l[0])).map(([id, nome, autores, ano, link]) => [Number(id), { nome, autores, ano, link }]),
@@ -42,8 +42,9 @@ export const criarCatalogo = (dados, dof = []) => {
   juntarTabela(catalogo, dados.tabela);
   juntarCalendario(catalogo, dados.cal);
   juntarOrnamentais(catalogo, dados.orn);
-  juntarNotas(catalogo, dados.notas);
   juntarZarc(catalogo);
+  juntarCerrado(catalogo, dados.cerrado); // depois do ZARC: "melancia-do-cerrado" não é melancia
+  juntarNotas(catalogo, dados.notas);
   juntarDof(catalogo, dof);
   juntarBiblioteca(catalogo, dados.bib);
   juntarChave(catalogo);
