@@ -20,7 +20,7 @@ Abre em https://guimartinsesp.github.io/Inventario_Plantas/ e funciona sem inter
   node ferramentas/publicar.mjs
   ```
 
-  Os dados dos livros do Cerrado e da araucária (refs 41 a 50) são postos em `bib.json`, `notas.json` e `cerrado.json` pelo `cerrado.py`,
+  Os dados dos livros do Cerrado e da araucária (refs 41 a 50) e o estrato e a sucessão das 14 frutas do Cerrado (refs 51 a 60, em `saf_cerrado.py`) são postos em `bib.json`, `notas.json` e `cerrado.json` pelo `cerrado.py`,
   que fica na pasta das fontes. Rode antes do `gerar_dados.py` se a planilha ganhar plantas.
 
   Depois faça o commit. Rode o `publicar.mjs` após **qualquer** mudança: ele troca a versão no `sw.js`,
