@@ -153,7 +153,8 @@ export const juntarCerrado = ({ plantas }, lista = []) => lista.forEach(e => {
   if (separarCientificos(e.cient).some(c => plantas.some(p => temBinomio(p, binomio(c))))) return;
   Object.assign(criarPeloNome(plantas, e.nome, e.ref), {
     cient: e.cient, familia: e.familia, tipoL: partes(e.tipo), usosL: partes(e.uso), origem: "Nativa (Brasil)", origemL: ["Nativa (Brasil)"],
-    origemGrupo: "Nativa", biomasL: ["Cerrado"], zarcL: [], soCientifico: true, busca: normalizar([e.nome, e.cient, e.familia, e.tipo, e.uso, "cerrado"].join(" ")),
+    origemGrupo: "Nativa", biomasL: ["Cerrado"], zarcL: [], soCientifico: true, estratoL: partes(e.estrato),
+    sucSaf: e.sucSaf, sucSafL: partes(e.sucSaf), sucEco: e.sucEco, sucEcoL: partes(e.sucEco), colher: e.colher, busca: normalizar([e.nome, e.cient, e.familia, e.tipo, e.uso, "cerrado"].join(" ")),
   });
 });
 
@@ -164,7 +165,7 @@ export const juntarNotas = ({ plantas }, lista = []) => lista.forEach(nota => {
   const ehDela = b ? p => temBinomio(p, b) : p => vazio(p.cient) && nomesDaPlanta(p).includes(nota.nome);
   plantas.filter(ehDela).forEach(p => {
     (p.notas ||= []).push(nota);
-    citar(p, nota.ref);
+    [nota.ref, ...[...JSON.stringify(nota.itens).matchAll(/\[(\d+)\]/g)].map(m => Number(m[1]))].forEach(ref => citar(p, ref));
     p.busca += ` ${normalizar((nota.nomes || []).join(" "))}`;
   });
 });
@@ -215,6 +216,7 @@ const termosDaPlanta = p => {
 
 export const juntarBiblioteca = ({ plantas, refs, materiais }, bib) => {
   if (!bib?.materiais) return;
+  (bib.sites || []).forEach(({ id, ...site }) => { refs[id] = site; });
   bib.materiais.forEach(m => {
     const ref = refs[m.id] || {};
     refs[m.id] = { ...ref, nome: ref.nome || m.titulo, autores: ref.autores || m.autores, ano: ref.ano || m.ano, arquivo: m.arquivo };

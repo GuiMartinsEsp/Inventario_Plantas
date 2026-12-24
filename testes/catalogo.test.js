@@ -50,6 +50,18 @@ test("espécies do Cerrado entram uma vez só e não repetem as da planilha", ()
   assert.equal(criarCatalogo(dados).plantas.length, catalogo.plantas.length);
 });
 
+test("frutas do Cerrado trazem estrato e sucessão com fonte cadastrada", () => {
+  const comEstrato = catalogo.plantas.filter(p => p.soCientifico && p.estratoL.length);
+  assert.equal(comEstrato.length, 14);
+  assert.equal(semLugar(comEstrato).length, 6);
+  comEstrato.forEach(p => {
+    assert.ok(p.notas.some(n => n.titulo.startsWith("Estrato e sucessão")), p.titulo);
+    assert.ok(p.fonteL.every(id => catalogo.refs[id]?.nome), p.titulo);
+  });
+  assert.ok(catalogo.refs[51].link.startsWith("https://"));
+  assert.ok(!catalogo.materiais.has(51));
+});
+
 test("dentro do grupo soma, entre grupos restringe, funções exigem todas", () => {
   const alto = buscar("", { estrato: new Set(["Alto"]) });
   const altoOuBaixo = buscar("", { estrato: new Set(["Alto", "Baixo"]) });
