@@ -147,10 +147,22 @@ export const juntarOrnamentais = ({ plantas }, lista = []) => lista.forEach(o =>
   });
 });
 
+/* ---------- Espécies dos livros do Cerrado ---------- */
+// Os nomes populares se repetem muito entre espécies, então os livros são procurados só pelo científico.
+export const juntarCerrado = ({ plantas }, lista = []) => lista.forEach(e => {
+  if (separarCientificos(e.cient).some(c => plantas.some(p => temBinomio(p, binomio(c))))) return;
+  Object.assign(criarPeloNome(plantas, e.nome, e.ref), {
+    cient: e.cient, familia: e.familia, tipoL: partes(e.tipo), usosL: partes(e.uso), origem: "Nativa (Brasil)", origemL: ["Nativa (Brasil)"],
+    origemGrupo: "Nativa", biomasL: ["Cerrado"], zarcL: [], soCientifico: true, busca: normalizar([e.nome, e.cient, e.familia, e.tipo, e.uso, "cerrado"].join(" ")),
+  });
+});
+
 /* ---------- Notas por espécie ---------- */
+// `nome` serve às plantas que a planilha traz sem nome científico.
 export const juntarNotas = ({ plantas }, lista = []) => lista.forEach(nota => {
   const b = binomio(nota.cient);
-  plantas.filter(p => temBinomio(p, b)).forEach(p => {
+  const ehDela = b ? p => temBinomio(p, b) : p => vazio(p.cient) && nomesDaPlanta(p).includes(nota.nome);
+  plantas.filter(ehDela).forEach(p => {
     (p.notas ||= []).push(nota);
     citar(p, nota.ref);
     p.busca += ` ${normalizar((nota.nomes || []).join(" "))}`;
@@ -198,7 +210,7 @@ export const tituloCurto = m => m.titulo.replace(/\s*[—(].*$/, "").slice(0, 48
 
 const termosDaPlanta = p => {
   const cientificos = [p.cient, p.snif?.especie, p.snif?.aceito].flatMap(separarCientificos).map(binomio);
-  return semRepetir([...nomesDaPlanta(p), ...cientificos.filter(b => b && !/ (sp|spp|var|x)$/.test(b))]);
+  return semRepetir([...(p.soCientifico ? [] : nomesDaPlanta(p)), ...cientificos.filter(b => b && !/ (sp|spp|var|x)$/.test(b))]);
 };
 
 export const juntarBiblioteca = ({ plantas, refs, materiais }, bib) => {

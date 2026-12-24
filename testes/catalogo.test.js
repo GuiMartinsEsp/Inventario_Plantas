@@ -32,6 +32,24 @@ test("busca ignora acentos e acha nomes populares de outras fontes", () => {
   assert.ok(buscar("feijao macacar").some(p => /caupi/i.test(p.nome)));
 });
 
+test("notas acham a planta pelo nome científico ou, na falta dele, pelo nome popular", () => {
+  const comNota = ref => catalogo.plantas.filter(p => p.notas?.some(n => n.ref === ref));
+  assert.deepEqual(comNota(42).map(p => p.cient), ["Araucaria angustifolia"]);
+  assert.ok(comNota(41).some(p => p.titulo === "Buriti" && !p.cient));
+  assert.ok(comNota(41).length > 30);
+  const achadas = new Set(catalogo.plantas.flatMap(p => p.notas || []));
+  assert.ok(ler("catalogo").notas.every(n => [...achadas].some(a => a.ref === n.ref && a.cient === n.cient && a.nome === n.nome)));
+});
+
+test("espécies do Cerrado entram uma vez só e não repetem as da planilha", () => {
+  const novas = catalogo.plantas.filter(p => p.soCientifico);
+  assert.equal(novas.length, ler("catalogo").cerrado.length);
+  novas.forEach(p => assert.ok(p.familia && p.tipoL.length && p.bib.length && !p.zarcL.length, p.titulo));
+  const dados = ler("catalogo");
+  dados.cerrado.push({ ...dados.cerrado[0], cient: "Hancornia speciosa" });
+  assert.equal(criarCatalogo(dados).plantas.length, catalogo.plantas.length);
+});
+
 test("dentro do grupo soma, entre grupos restringe, funções exigem todas", () => {
   const alto = buscar("", { estrato: new Set(["Alto"]) });
   const altoOuBaixo = buscar("", { estrato: new Set(["Alto", "Baixo"]) });

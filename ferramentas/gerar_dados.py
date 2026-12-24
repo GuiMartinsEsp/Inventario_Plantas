@@ -2,7 +2,7 @@
 
 Uso: python3 -I ferramentas/gerar_dados.py planilha.xlsx pasta_das_fontes
 A pasta das fontes tem especies_madeireiras_snif.csv, lista_especies_dof_*.xlsx, bib.json,
-tabela.txt, cal.json, chave.json, ornamentais.json e notas.json.
+tabela.txt, cal.json, chave.json, ornamentais.json, notas.json e cerrado.json.
 """
 import csv
 import datetime
@@ -104,7 +104,8 @@ def main():
         "plantas": ler_plantas(livro), "refs": ler_aba(livro, "Referências"),
         "snif": ler_snif(fontes / "especies_madeireiras_snif.csv"), "bib": ler_json("bib.json"),
         "tabela": ler_tabela(fontes / "tabela.txt"), "cal": ler_json("cal.json"), "chave": ler_json("chave.json"),
-        "orn": ler_json("ornamentais.json"), "notas": ler_json("notas.json"), "gerado": datetime.date.today().isoformat(),
+        "orn": ler_json("ornamentais.json"), "notas": ler_json("notas.json"),
+        "cerrado": ler_json("cerrado.json"), "gerado": datetime.date.today().isoformat(),
     }
     dof = ler_dof(max(fontes.glob("lista_especies_dof_*.xlsx")))
     gravar("catalogo.json", catalogo)
