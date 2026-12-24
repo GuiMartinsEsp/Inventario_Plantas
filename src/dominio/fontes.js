@@ -148,9 +148,11 @@ export const juntarOrnamentais = ({ plantas }, lista = []) => lista.forEach(o =>
 });
 
 /* ---------- Notas por espécie ---------- */
+// `nome` serve às plantas que a planilha traz sem nome científico.
 export const juntarNotas = ({ plantas }, lista = []) => lista.forEach(nota => {
   const b = binomio(nota.cient);
-  plantas.filter(p => temBinomio(p, b)).forEach(p => {
+  const ehDela = b ? p => temBinomio(p, b) : p => vazio(p.cient) && nomesDaPlanta(p).includes(nota.nome);
+  plantas.filter(ehDela).forEach(p => {
     (p.notas ||= []).push(nota);
     citar(p, nota.ref);
     p.busca += ` ${normalizar((nota.nomes || []).join(" "))}`;

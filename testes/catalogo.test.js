@@ -32,6 +32,15 @@ test("busca ignora acentos e acha nomes populares de outras fontes", () => {
   assert.ok(buscar("feijao macacar").some(p => /caupi/i.test(p.nome)));
 });
 
+test("notas acham a planta pelo nome científico ou, na falta dele, pelo nome popular", () => {
+  const comNota = ref => catalogo.plantas.filter(p => p.notas?.some(n => n.ref === ref));
+  assert.deepEqual(comNota(42).map(p => p.cient), ["Araucaria angustifolia"]);
+  assert.ok(comNota(41).some(p => p.titulo === "Buriti" && !p.cient));
+  assert.ok(comNota(41).length > 30);
+  const achadas = new Set(catalogo.plantas.flatMap(p => p.notas || []));
+  assert.ok(ler("catalogo").notas.every(n => [...achadas].some(a => a.ref === n.ref && a.cient === n.cient && a.nome === n.nome)));
+});
+
 test("dentro do grupo soma, entre grupos restringe, funções exigem todas", () => {
   const alto = buscar("", { estrato: new Set(["Alto"]) });
   const altoOuBaixo = buscar("", { estrato: new Set(["Alto", "Baixo"]) });
