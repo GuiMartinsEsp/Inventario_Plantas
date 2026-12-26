@@ -61,17 +61,14 @@ const daFenologia = p => {
   if (!p.feno) return "";
   const barras = PARTES_DA_FENOLOGIA.flatMap(([parte, nome]) => {
     const [uf] = estadosEmOrdem(p.feno[parte]);
-    return uf ? [calendario({ nome: `${nome}: ${ESTADOS[uf]}`, cod: p.feno[parte][uf].replaceAll("1", "2") }, ["não", "", "sim"])] : [];
+    return uf ? [calendario({ nome: `${nome}: ${ESTADOS[uf]}`, cod: p.feno[parte][uf].replaceAll("1", "2") })] : [];
   });
   const porEstado = estadosEmOrdem(p.feno.flor, p.feno.fruto).map(uf => linha(ESTADOS[uf],
     PARTES_DA_FENOLOGIA.filter(([parte]) => p.feno[parte][uf]).map(([parte, nome]) => `${nome.toLowerCase()}: ${faixasDeMeses(p.feno[parte][uf])}`).join("; ")));
   return secao(html`Floração e frutificação ${comReferencias(p.feno.refs.map(r => `[${r}]`).join(""))}`, barras,
     porEstado.length > 1 && html`<details><summary>Meses em cada estado (${porEstado.length})</summary>${dados(...porEstado)}</details>`,
-    html`<p class="dica">Os meses mudam com o clima do ano e a região. Quando os livros não trazem Minas Gerais, a barra mostra o de outro lugar, escrito em cima dela.${p.feno.fruto.CEAGESP ? " A oferta na CEAGESP são os meses com mais fruta à venda no atacado, vinda de várias regiões; não é a colheita de um lugar só." : ""}</p>`);
+    html`<p class="dica">Os meses mudam com o clima do ano e a região. Entram só dados de lugares do Cerrado e da Mata Atlântica. Sem dado de Minas Gerais, a barra mostra o de outro lugar, escrito em cima dela.</p>`);
 };
-
-const doCalendario = p => p.cal && secao(html`Época de colheita ${comReferencias("[17]")}`, p.cal.map(calendario),
-  html`<p class="dica">Barra alta: maior produção. Barra baixa: menor produção. Dados da Amazônia: em Minas, os meses podem ser outros.</p>`);
 
 const daMadeira = p => {
   if (!p.snif) return "";
@@ -159,7 +156,7 @@ export const desenharFicha = p => {
     ${secao("Usos", paragrafo(p.usosL.join(", ")), paragrafo(p.usosDet))}
     ${secao("Plantio e manejo", dados(linha("Plantio", p.plantio), linha("Semente", p.semente), linha("Espaçamento em monocultivo", espacamento(p)), linha("Poda", p.poda), linha("Manejo", p.manejo)))}
     ${p.zarcL.length ? secao(html`Quando plantar em Minas Gerais ${comReferencias(`[${REF_ZARC}]`)}`, areaDoZarc) : ""}
-    ${daFenologia(p)}${doCalendario(p)}${secao("Observações", paragrafo(p.obs))}
+    ${daFenologia(p)}${secao("Observações", paragrafo(p.obs))}
     ${(p.notas || []).map(n => secao(html`${n.titulo.replace(/^[^\p{L}]+/u, "")} ${comReferencias(`[${n.ref}]`)}`, dados(...n.itens.map(([r, t]) => linha(r, t)))))}
     ${secao("Origem e ambiente", dados(linha("Origem", p.origem), linha("Condições de origem", p.condOrigem), linha("Biomas", p.snif && p.soSnif ? "" : p.biomasL)))}
     ${secao("Botânica", dados(linha("Folhas", p.folhas), linha("Flores", p.flores), linha("Frutos", p.frutos), linha("Florescimento", p.florescimento)))}

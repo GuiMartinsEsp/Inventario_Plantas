@@ -23,7 +23,7 @@ Abre em https://guimartinsesp.github.io/Inventario_Plantas/ e funciona sem inter
   Os dados dos livros do Cerrado e da araucária (refs 41 a 50) e o estrato e a sucessão das 14 frutas do Cerrado (refs 51 a 60, em `saf_cerrado.py`) são postos em `bib.json`, `notas.json` e `cerrado.json` pelo `cerrado.py`,
   que fica na pasta das fontes. Rode antes do `gerar_dados.py` se a planilha ganhar plantas.
 
-  Os meses de flor e de fruto maduro, por estado, ficam em `fenologia.json`. Quem o gera é o `fenologia.py`, na mesma pasta:
+  Os meses de flor e de fruto maduro, por estado, ficam em `fenologia.json`. Só entram lugares do Cerrado e da Mata Atlântica. Quem o gera é o `fenologia.py`, na mesma pasta:
   ele lê os livros da Embrapa e junta o que está em `fenologia_extra.py`. Para corrigir ou somar uma planta, mexa nesse segundo arquivo.
 
   Depois faça o commit. Rode o `publicar.mjs` após **qualquer** mudança: ele troca a versão no `sw.js`,

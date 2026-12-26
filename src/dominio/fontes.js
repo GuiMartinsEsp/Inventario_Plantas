@@ -1,7 +1,7 @@
 // Cruza a planilha com as outras fontes: SNIF, tabela de agrofloresta, calendário,
 // ornamentais, notas, DOF e biblioteca. Cada função recebe o catálogo e o completa.
 import { vazio, normalizar, maiuscula, partes, nomePopular, binomio, infraespecie, separarCientificos, nomesDaPlanta, temBinomio } from "./nomes.js";
-import { AMEACAS, ORIGENS_SNIF, LETRA_DO_ESTRATO, MESES } from "./vocabulario.js";
+import { AMEACAS, ORIGENS_SNIF, LETRA_DO_ESTRATO } from "./vocabulario.js";
 import { plantaVazia, textoDeBusca } from "./planta.js";
 import { somarFenologia, estadosEmOrdem, mesesMarcados, mesesDoTexto } from "./fenologia.js";
 
@@ -120,11 +120,10 @@ export const juntarTabela = ({ plantas }, linhas = []) => linhas.forEach(t => {
 });
 
 /* ---------- Calendário de frutificação ---------- */
-export const juntarCalendario = ({ plantas }, linhas = []) => linhas.forEach(([nome, cod]) => {
+// Os meses dele são da Amazônia e não entram no app: ele só traz as plantas.
+export const juntarCalendario = ({ plantas }, linhas = []) => linhas.forEach(([nome]) => {
   acharOuCriar(plantas, nome, REF_CALENDARIO, nome.replace(/-(fruto|palmito)$/, "")).forEach(p => {
-    (p.cal ||= []).push({ nome, cod });
     citar(p, REF_CALENDARIO);
-    p.mesesL = semRepetir([...(p.mesesL || []), ...MESES.filter((_, i) => cod[i] !== "0")]);
   });
 });
 
@@ -162,7 +161,7 @@ export const juntarCerrado = ({ plantas }, lista = []) => lista.forEach(e => {
 /** Registro de livro → plantas da lista. `nome` serve às que a planilha traz sem nome científico. */
 const plantasDoRegistro = (plantas, { cient, nome }) => {
   const b = binomio(cient);
-  return plantas.filter(b ? p => temBinomio(p, b) : p => vazio(p.cient) && nomesDaPlanta(p).includes(nome));
+  return plantas.filter(b ? p => temBinomio(p, b) && (!nome || nomesDaPlanta(p).includes(nome)) : p => vazio(p.cient) && nomesDaPlanta(p).includes(nome));
 };
 
 /* ---------- Floração e frutificação ---------- */
@@ -176,7 +175,7 @@ export const juntarFenologia = ({ plantas, refs }, { plantas: registros, sites }
   plantas.forEach(p => {
     const maisPerto = parte => p.feno?.[parte][estadosEmOrdem(p.feno[parte])[0]];
     p.floracaoL = mesesMarcados(maisPerto("flor") || mesesDoTexto(p.florescimento));
-    if (maisPerto("fruto")) p.mesesL = mesesMarcados(maisPerto("fruto")); // no lugar do calendário, que é da Amazônia
+    if (maisPerto("fruto")) p.mesesL = mesesMarcados(maisPerto("fruto"));
   });
 };
 

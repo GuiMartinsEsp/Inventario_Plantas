@@ -32,10 +32,10 @@ export const botaoConsorcio = (p, dentro, completo = false) => {
     aria-pressed="${String(Boolean(dentro))}" aria-label="${acao}: ${p.titulo}">${icone(dentro ? "feito" : "somar")}${completo ? (dentro ? "No consórcio" : "Pôr no consórcio") : ""}</button>`;
 };
 
-const INTENSIDADE = ["sem produção", "menor produção", "maior produção"];
-/** cod: um número por mês, que escolhe a altura da barra e o texto de `rotulos`. */
-export const calendario = ({ nome, cod }, rotulos = INTENSIDADE) => html`<figure class="calendario"><figcaption>${nome}</figcaption>
-  <ol>${MESES.map((m, i) => html`<li class="m${cod[i]}" aria-label="${m}: ${rotulos[cod[i]]}"><i></i><span>${m}</span></li>`)}</ol></figure>`;
+const MARCA = ["não", "", "sim"];
+/** cod: um número por mês, 0 (não) ou 2 (sim), que escolhe a altura da barra. */
+export const calendario = ({ nome, cod }) => html`<figure class="calendario"><figcaption>${nome}</figcaption>
+  <ol>${MESES.map((m, i) => html`<li class="m${cod[i]}" aria-label="${m}: ${MARCA[cod[i]]}"><i></i><span>${m}</span></li>`)}</ol></figure>`;
 
 export const marcavel = (grupo, valor, marcado, quantidade) => html`<button type="button" class="opcao${marcado ? " marcada" : ""}${!quantidade && !marcado ? " sem" : ""}"
   data-acao="filtrar" data-grupo="${grupo}" data-valor="${valor}" aria-pressed="${String(Boolean(marcado))}">${valor} <small>${quantidade}</small></button>`;

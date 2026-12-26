@@ -5,7 +5,7 @@ import { criarCatalogo } from "../src/dominio/catalogo.js";
 import { criarGrupos, filtrar, ordenar } from "../src/dominio/filtros.js";
 import { mapaDeOcupacao, semLugar } from "../src/dominio/consorcio.js";
 import { arquivoDaCultura, janelas, linhasDoMunicipio } from "../src/dominio/zarc.js";
-import { faixasDeMeses, mesesDoTexto } from "../src/dominio/fenologia.js";
+import { ESTADOS, faixasDeMeses, mesesDoTexto } from "../src/dominio/fenologia.js";
 import { partes, binomio } from "../src/dominio/nomes.js";
 import { html, linkSeguro } from "../src/componentes/marcacao.js";
 
@@ -55,6 +55,11 @@ test("meses de flor e fruto: vira o ano, lê a planilha e põe Minas na frente",
   const jenipapo = catalogo.plantas.find(p => p.titulo === "Jenipapo");
   assert.deepEqual(jenipapo.mesesL, ["Out", "Nov", "Dez"]); // o calendário da Amazônia não entra
   assert.ok(!catalogo.plantas.some(p => p.feno && /amazonicum/.test(p.cient)));
+});
+
+test("meses de flor e fruto só vêm do Cerrado e da Mata Atlântica", () => {
+  ler("catalogo").feno.plantas.forEach(r => Object.keys({ ...r.flor, ...r.fruto }).forEach(lugar => assert.ok(ESTADOS[lugar], `${lugar} ${r.cient}`)));
+  assert.equal(catalogo.plantas.find(p => p.titulo === "Cupuaçú").mesesL?.length || 0, 0); // só tinha o calendário da Amazônia
 });
 
 test("toda fonte de flor e fruto é usada e está cadastrada", () => {
