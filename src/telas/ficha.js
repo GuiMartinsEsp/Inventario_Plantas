@@ -5,6 +5,7 @@ import { icone, enderecoDaFicha, botaoConsorcio, calendario } from "../component
 import { ETAPAS, AMEACAS, LETRA_DO_ESTRATO, INVASORA } from "../dominio/vocabulario.js";
 import { vazio } from "../dominio/nomes.js";
 import { ID_LORENZI, caminhosDaPlanta, textoDoPasso, rotuloDoPasso } from "../dominio/chave.js";
+import { ESTADOS, estadosEmOrdem, faixasDeMeses } from "../dominio/fenologia.js";
 import { REF_ZARC } from "../dominio/zarc.js";
 import { estado, estaNaSelecao } from "../estado.js";
 import { areaDoZarc, montarZarc } from "./zarc.js";
@@ -55,8 +56,19 @@ const daTabela = p => p.tabela && secao(html`Tabela agrofloresta ${comReferencia
   linha("Observação", t.borda && "Plantar nas bordas da agrofloresta: porte mais baixo e precisa de pleno sol."),
 )), p.estratoDaTabela && html`<p class="dica">O estrato desta planta veio desta tabela, porque a sua planilha não tinha esse dado.</p>`);
 
-const doCalendario = p => p.cal && secao(html`Época de colheita ${comReferencias("[17]")}`, p.cal.map(calendario),
-  html`<p class="dica">Barra alta: maior produção. Barra baixa: menor produção. Dados de referência da Amazônia.</p>`);
+const PARTES_DA_FENOLOGIA = [["flor", "Flor"], ["fruto", "Fruto maduro"]];
+const daFenologia = p => {
+  if (!p.feno) return "";
+  const barras = PARTES_DA_FENOLOGIA.flatMap(([parte, nome]) => {
+    const [uf] = estadosEmOrdem(p.feno[parte]);
+    return uf ? [calendario({ nome: `${nome}: ${ESTADOS[uf]}`, cod: p.feno[parte][uf].replaceAll("1", "2") })] : [];
+  });
+  const porEstado = estadosEmOrdem(p.feno.flor, p.feno.fruto).map(uf => linha(ESTADOS[uf],
+    PARTES_DA_FENOLOGIA.filter(([parte]) => p.feno[parte][uf]).map(([parte, nome]) => `${nome.toLowerCase()}: ${faixasDeMeses(p.feno[parte][uf])}`).join("; ")));
+  return secao(html`Floração e frutificação ${comReferencias(p.feno.refs.map(r => `[${r}]`).join(""))}`, barras,
+    porEstado.length > 1 && html`<details><summary>Meses em cada estado (${porEstado.length})</summary>${dados(...porEstado)}</details>`,
+    html`<p class="dica">Os meses mudam com o clima do ano e a região. Entram só dados de lugares do Cerrado e da Mata Atlântica. Sem dado de Minas Gerais, a barra mostra o de outro lugar, escrito em cima dela.</p>`);
+};
 
 const daMadeira = p => {
   if (!p.snif) return "";
@@ -144,7 +156,7 @@ export const desenharFicha = p => {
     ${secao("Usos", paragrafo(p.usosL.join(", ")), paragrafo(p.usosDet))}
     ${secao("Plantio e manejo", dados(linha("Plantio", p.plantio), linha("Semente", p.semente), linha("Espaçamento em monocultivo", espacamento(p)), linha("Poda", p.poda), linha("Manejo", p.manejo)))}
     ${p.zarcL.length ? secao(html`Quando plantar em Minas Gerais ${comReferencias(`[${REF_ZARC}]`)}`, areaDoZarc) : ""}
-    ${doCalendario(p)}${secao("Observações", paragrafo(p.obs))}
+    ${daFenologia(p)}${secao("Observações", paragrafo(p.obs))}
     ${(p.notas || []).map(n => secao(html`${n.titulo.replace(/^[^\p{L}]+/u, "")} ${comReferencias(`[${n.ref}]`)}`, dados(...n.itens.map(([r, t]) => linha(r, t)))))}
     ${secao("Origem e ambiente", dados(linha("Origem", p.origem), linha("Condições de origem", p.condOrigem), linha("Biomas", p.snif && p.soSnif ? "" : p.biomasL)))}
     ${secao("Botânica", dados(linha("Folhas", p.folhas), linha("Flores", p.flores), linha("Frutos", p.frutos), linha("Florescimento", p.florescimento)))}

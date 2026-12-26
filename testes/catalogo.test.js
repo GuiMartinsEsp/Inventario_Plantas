@@ -5,6 +5,7 @@ import { criarCatalogo } from "../src/dominio/catalogo.js";
 import { criarGrupos, filtrar, ordenar } from "../src/dominio/filtros.js";
 import { mapaDeOcupacao, semLugar } from "../src/dominio/consorcio.js";
 import { arquivoDaCultura, janelas, linhasDoMunicipio } from "../src/dominio/zarc.js";
+import { ESTADOS, faixasDeMeses, mesesDoTexto } from "../src/dominio/fenologia.js";
 import { partes, binomio } from "../src/dominio/nomes.js";
 import { html, linkSeguro } from "../src/componentes/marcacao.js";
 
@@ -39,6 +40,32 @@ test("notas acham a planta pelo nome científico ou, na falta dele, pelo nome po
   assert.ok(comNota(41).length > 30);
   const achadas = new Set(catalogo.plantas.flatMap(p => p.notas || []));
   assert.ok(ler("catalogo").notas.every(n => [...achadas].some(a => a.ref === n.ref && a.cient === n.cient && a.nome === n.nome)));
+});
+
+test("meses de flor e fruto: vira o ano, lê a planilha e põe Minas na frente", () => {
+  assert.equal(faixasDeMeses("110000000001"), "dez a fev");
+  assert.equal(faixasDeMeses("000100000100"), "abr e out");
+  assert.equal(faixasDeMeses("1".repeat(12)), "ano todo");
+  assert.equal(mesesDoTexto("Entre dezembro e abril"), "111100000001");
+  assert.equal(mesesDoTexto("JAN - ABR"), "111100000000");
+  assert.equal(mesesDoTexto("Toda a primavera"), "0".repeat(12));
+  const comBarra = catalogo.plantas.find(p => p.cient === "Copaifera langsdorffii");
+  assert.deepEqual(comBarra.floracaoL, ["Jan", "Fev", "Mar", "Nov", "Dez"]);
+  assert.deepEqual(comBarra.mesesL, ["Jul", "Ago", "Set"]);
+  const jenipapo = catalogo.plantas.find(p => p.titulo === "Jenipapo");
+  assert.deepEqual(jenipapo.mesesL, ["Out", "Nov", "Dez"]); // o calendário da Amazônia não entra
+  assert.ok(!catalogo.plantas.some(p => p.feno && /amazonicum/.test(p.cient)));
+});
+
+test("meses de flor e fruto só vêm do Cerrado e da Mata Atlântica", () => {
+  ler("catalogo").feno.plantas.forEach(r => Object.keys({ ...r.flor, ...r.fruto }).forEach(lugar => assert.ok(ESTADOS[lugar], `${lugar} ${r.cient}`)));
+  assert.equal(catalogo.plantas.find(p => p.titulo === "Cupuaçú").mesesL?.length || 0, 0); // só tinha o calendário da Amazônia
+});
+
+test("toda fonte de flor e fruto é usada e está cadastrada", () => {
+  const comFeno = new Set(catalogo.plantas.flatMap(p => p.feno?.refs || []));
+  ler("catalogo").feno.plantas.forEach(r => assert.ok(comFeno.has(r.ref), String(r.ref)));
+  catalogo.plantas.filter(p => p.feno).forEach(p => assert.ok(p.feno.refs.every(id => catalogo.refs[id]?.nome), p.titulo));
 });
 
 test("espécies do Cerrado entram uma vez só e não repetem as da planilha", () => {
