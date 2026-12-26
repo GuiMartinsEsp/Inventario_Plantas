@@ -44,7 +44,7 @@ const referencias = () => {
     ${usos.get(id) ? html`<button type="button" class="ver-todas" data-acao="filtrar-fonte" data-fonte="${id}">${plural(usos.get(id), "planta", "plantas")}</button>` : ""}</li>`)}</ul>`;
 };
 
-const NUMEROS = ["estrato", "sucSaf", "tipo", "usos", "func", "meses", "biomas", "familia", "origemDet", "ameaca", "vidaTab", "base", "dof", "uf", "bib", "prop"];
+const NUMEROS = ["estrato", "sucSaf", "tipo", "usos", "func", "floracao", "meses", "biomas", "familia", "origemDet", "ameaca", "vidaTab", "base", "dof", "uf", "bib", "prop"];
 const barras = grupo => {
   const contagem = contar(estado.lista, grupo);
   const valores = ordenarValores(contagem, grupo.ordem).slice(0, 12);

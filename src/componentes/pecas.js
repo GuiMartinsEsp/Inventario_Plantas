@@ -33,8 +33,9 @@ export const botaoConsorcio = (p, dentro, completo = false) => {
 };
 
 const INTENSIDADE = ["sem produção", "menor produção", "maior produção"];
-export const calendario = ({ nome, cod }) => html`<figure class="calendario"><figcaption>${nome}</figcaption>
-  <ol>${MESES.map((m, i) => html`<li class="m${cod[i]}" aria-label="${m}: ${INTENSIDADE[cod[i]]}"><i></i><span>${m}</span></li>`)}</ol></figure>`;
+/** cod: um número por mês, que escolhe a altura da barra e o texto de `rotulos`. */
+export const calendario = ({ nome, cod }, rotulos = INTENSIDADE) => html`<figure class="calendario"><figcaption>${nome}</figcaption>
+  <ol>${MESES.map((m, i) => html`<li class="m${cod[i]}" aria-label="${m}: ${rotulos[cod[i]]}"><i></i><span>${m}</span></li>`)}</ol></figure>`;
 
 export const marcavel = (grupo, valor, marcado, quantidade) => html`<button type="button" class="opcao${marcado ? " marcada" : ""}${!quantidade && !marcado ? " sem" : ""}"
   data-acao="filtrar" data-grupo="${grupo}" data-valor="${valor}" aria-pressed="${String(Boolean(marcado))}">${valor} <small>${quantidade}</small></button>`;

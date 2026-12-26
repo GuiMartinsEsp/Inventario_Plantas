@@ -3,6 +3,7 @@
 import { vazio, normalizar, maiuscula, partes, nomePopular, binomio, infraespecie, separarCientificos, nomesDaPlanta, temBinomio } from "./nomes.js";
 import { AMEACAS, ORIGENS_SNIF, LETRA_DO_ESTRATO, MESES } from "./vocabulario.js";
 import { plantaVazia, textoDeBusca } from "./planta.js";
+import { somarFenologia, estadosEmOrdem, mesesMarcados, mesesDoTexto } from "./fenologia.js";
 
 const REF_TABELA = 12;
 const REF_CALENDARIO = 17;
@@ -158,12 +159,30 @@ export const juntarCerrado = ({ plantas }, lista = []) => lista.forEach(e => {
   });
 });
 
+/** Registro de livro → plantas da lista. `nome` serve às que a planilha traz sem nome científico. */
+const plantasDoRegistro = (plantas, { cient, nome }) => {
+  const b = binomio(cient);
+  return plantas.filter(b ? p => temBinomio(p, b) : p => vazio(p.cient) && nomesDaPlanta(p).includes(nome));
+};
+
+/* ---------- Floração e frutificação ---------- */
+export const juntarFenologia = ({ plantas, refs }, { plantas: registros, sites } = { plantas: [], sites: [] }) => {
+  sites.forEach(({ id, ...site }) => { refs[id] = site; });
+  registros.forEach(r => plantasDoRegistro(plantas, r).forEach(p => {
+    if (r.exceto && infraespecie(p.cient) === r.exceto) return;
+    p.feno = somarFenologia(p.feno, r);
+    citar(p, r.ref);
+  }));
+  plantas.forEach(p => {
+    const maisPerto = parte => p.feno?.[parte][estadosEmOrdem(p.feno[parte])[0]];
+    p.floracaoL = mesesMarcados(maisPerto("flor") || mesesDoTexto(p.florescimento));
+    if (maisPerto("fruto")) p.mesesL = mesesMarcados(maisPerto("fruto")); // no lugar do calendário, que é da Amazônia
+  });
+};
+
 /* ---------- Notas por espécie ---------- */
-// `nome` serve às plantas que a planilha traz sem nome científico.
 export const juntarNotas = ({ plantas }, lista = []) => lista.forEach(nota => {
-  const b = binomio(nota.cient);
-  const ehDela = b ? p => temBinomio(p, b) : p => vazio(p.cient) && nomesDaPlanta(p).includes(nota.nome);
-  plantas.filter(ehDela).forEach(p => {
+  plantasDoRegistro(plantas, nota).forEach(p => {
     (p.notas ||= []).push(nota);
     [nota.ref, ...[...JSON.stringify(nota.itens).matchAll(/\[(\d+)\]/g)].map(m => Number(m[1]))].forEach(ref => citar(p, ref));
     p.busca += ` ${normalizar((nota.nomes || []).join(" "))}`;
