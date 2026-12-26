@@ -67,7 +67,7 @@ const daFenologia = p => {
     PARTES_DA_FENOLOGIA.filter(([parte]) => p.feno[parte][uf]).map(([parte, nome]) => `${nome.toLowerCase()}: ${faixasDeMeses(p.feno[parte][uf])}`).join("; ")));
   return secao(html`Floração e frutificação ${comReferencias(p.feno.refs.map(r => `[${r}]`).join(""))}`, barras,
     porEstado.length > 1 && html`<details><summary>Meses em cada estado (${porEstado.length})</summary>${dados(...porEstado)}</details>`,
-    html`<p class="dica">Os meses mudam com o clima do ano e a região. Quando os livros não trazem Minas Gerais, a barra mostra o de outro lugar, escrito em cima dela.</p>`);
+    html`<p class="dica">Os meses mudam com o clima do ano e a região. Quando os livros não trazem Minas Gerais, a barra mostra o de outro lugar, escrito em cima dela.${p.feno.fruto.CEAGESP ? " A oferta na CEAGESP são os meses com mais fruta à venda no atacado, vinda de várias regiões; não é a colheita de um lugar só." : ""}</p>`);
 };
 
 const doCalendario = p => p.cal && secao(html`Época de colheita ${comReferencias("[17]")}`, p.cal.map(calendario),

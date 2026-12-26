@@ -4,7 +4,7 @@ import { normalizar } from "./nomes.js";
 
 export const ESTADOS = {
   MG: "Minas Gerais", SP: "São Paulo", DF: "Distrito Federal", GO: "Goiás", RJ: "Rio de Janeiro", ES: "Espírito Santo", MS: "Mato Grosso do Sul",
-  BA: "Bahia", PR: "Paraná", BR: "Brasil, sem estado indicado", MT: "Mato Grosso", SC: "Santa Catarina", RS: "Rio Grande do Sul", TO: "Tocantins", PI: "Piauí",
+  BA: "Bahia", PR: "Paraná", CEAGESP: "Oferta no mercado de São Paulo (CEAGESP)", BR: "Brasil, sem estado indicado", MT: "Mato Grosso", SC: "Santa Catarina", RS: "Rio Grande do Sul", TO: "Tocantins", PI: "Piauí",
   MA: "Maranhão", CE: "Ceará", PE: "Pernambuco", SE: "Sergipe", AL: "Alagoas", PB: "Paraíba", RN: "Rio Grande do Norte", PA: "Pará", RO: "Rondônia",
   AC: "Acre", AM: "Amazonas", AP: "Amapá", RR: "Roraima",
 };
